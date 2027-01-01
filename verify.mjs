@@ -1,4 +1,4 @@
-import {readFileSync,existsSync,statSync} from 'node:fs'
+import {readFileSync,existsSync,statSync,readdirSync} from 'node:fs'
 import {dirname,join,normalize} from 'node:path'
 import assert from 'node:assert/strict'
 import projects from './projects.mjs'
@@ -7,6 +7,8 @@ process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 const pages=['index.html', ...projects.map(p=>'pages/'+p.page+'.html')]
 const read=file=>readFileSync(file,'utf8')
 assert.equal(new Set(pages).size,pages.length)
+assert.deepEqual(readdirSync('pages').filter(f=>f.endsWith('.html')).sort(),projects.map(p=>p.page+'.html').sort(),'Unexpected project pages')
+assert.deepEqual(readdirSync('assets/projects').filter(f=>f.endsWith('.webp')).sort(),projects.map(p=>p.id+'.webp').sort(),'Unexpected cover images')
 let count=0
 for(const file of pages){
  const page=read(file)
@@ -26,8 +28,7 @@ for(const file of pages){
 }
 for(const p of projects){
  const html=read('pages/'+p.page+'.html')
- if(p.id==='leads')assert(!html.includes('github.com/Nikhil-Waswani/Leads')&&html.includes('fictional'))
- else assert(html.includes('https://github.com/Nikhil-Waswani/'+p.repo))
+ assert(html.includes('https://github.com/Nikhil-Waswani/'+p.repo))
  if(p.interactive)assert(html.includes('id="demo"'))
  assert(html.includes('href="../index.html#research"'))
  if(p.live)assert(html.includes(p.live))

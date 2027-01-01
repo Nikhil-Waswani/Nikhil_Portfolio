@@ -132,25 +132,5 @@ export default [
  ['Lists and stacks','Linked nodes and stack operations introduce different ways to insert and remove elements.'],
  ['Queues','Array-based priority queues and linked queues show how the removal order changes with the implementation.'],
  ['Graphs','Graph exercises represent nodes and edges with a matrix and explore connections between vertices.']
- ]},
-{
- id:'leads',title:'Freelance Leads',page:'Leads',group:'Web',type:'Freelance workflow',
- repo:'Leads',interactive:'View example',tools:['JSON','Automation'],
- summary:'A structured record of freelance opportunities, company research and follow-up activity.',
- intro:'I use JSON to keep a project idea, its research and the status of each conversation together. The example below shows the structure with fictional companies.',
- features:[
- ['Record an opportunity','Each lead has an ID, a business description, a potential project and the date it was discovered.'],
- ['Track follow-ups','A status and timestamp show when a message was sent. A separate list records who should receive no more messages.'],
- ['Review each run','The execution log records new leads, duplicates, messages sent and errors for each automation run.']
- ]},
-{
- id:'portfolio',title:'Developer Portfolio',page:'Portfolio',group:'Web',type:'Personal website',
- repo:'Nikhil_Portfolio',tools:['HTML','CSS','JavaScript'],
- summary:'The site you’re browsing brings together my software projects, live demos and academic research.',
- intro:'I wanted visitors to be able to try a project, read about its design and find the code from the same page. The site works on phones and desktops.',
- features:[
- ['Browse the work','Visitors can filter projects by field and open a separate page for each one. Each page has its own URL.'],
- ['Try a demo','Some apps run directly from the site. Others open a hosted app or offer an Android download.'],
- ['Update the site','A shared template generates the pages from one project list. Netlify can serve the checked-in HTML directly from the repository root.']
  ]}
 ]

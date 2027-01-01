@@ -52,14 +52,14 @@ const cover=(p,eager=false)=>`<div class="cover"><img alt="" src="${eager?'../':
 function demo(p,root='',style=''){
  if(p.interactive){
   const link=root?'#demo':'pages/'+p.page+'.html#demo'
-  return `<a class="${style}" href="${link}" aria-label="${p.interactive} for ${p.title}">${icon(p.id==='leads'?'layers':'terminal')}${p.interactive}</a>`
+  return `<a class="${style}" href="${link}" aria-label="${p.interactive} for ${p.title}">${icon('terminal')}${p.interactive}</a>`
  }
  const href=p.live||p.download
  if(!href)return ''
  const label=p.download?'Download APK':p.action||'Live demo'
  return `<a class="${style}" href="${href.startsWith('http')?'':root}${escape(href)}" ${p.download?'download':ext} aria-label="${label} for ${p.title}">${icon(p.download?'download':p.id==='bizstorm'?'game':'globe')}${label}</a>`
 }
-const repo=(p,style='')=>p.id==='leads'?'':`<a class="${style}" href="${github}/${p.repo}" ${ext} aria-label="View ${p.title} on GitHub">${icon('github')}Source code</a>`
+const repo=(p,style='')=>`<a class="${style}" href="${github}/${p.repo}" ${ext} aria-label="View ${p.title} on GitHub">${icon('github')}Source code</a>`
 const card=p=>`<article class="card" data-group="${escape(p.group)}">
  ${cover(p)}
  <div class="card-copy"><h3><a href="pages/${p.page}.html">${escape(p.title)}</a></h3>
@@ -94,16 +94,6 @@ function interactive(p){
    </form>
   </div>
   <script defer src="../demos/scamshield/scan.js"></script>
- </section>`
- if(p.id==='leads')return `<section class="tryout" id="demo" aria-labelledby="demo-title">
-  <div class="wrap try-layout">
-   <div><h2 id="demo-title">Sample leads<span class="accent">.</span></h2>
-    <p>Expand a company to see an opportunity and its follow-up status. These records are fictional.</p>
-   </div>
-   <div class="sample-list">
-    ${[['Riverbend Books','New','An online catalogue for a bookstore that takes orders by phone.','Review the current ordering process.'],['Oakline Studio','Contacted','A booking form that shows open time slots for portrait sessions.','Wait for the studio to confirm which calendars it uses.'],['Orchard Parcel','Closed','A mobile view of daily delivery routes.','The company opted out of follow-ups.']].map(([name,status,idea,next],i)=>`<details ${i===0?'open':''}><summary>${name} <span>${status}</span></summary><p>${idea}</p><p>${next}</p></details>`).join('')}
-   </div>
-  </div>
  </section>`
  return ''
 }
