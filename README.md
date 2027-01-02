@@ -16,10 +16,10 @@ Open `index.html` for a quick look. To test the entire site, run `python -m http
 
 The site works as uploaded. To regenerate it from the templates, use the following files. Commit the regenerated HTML and JavaScript with your edits.
 
-- Edit `projects.mjs` for the project order, summaries, repository paths, details and live URLs. To add a demo, set the project’s `live` property to its public HTTPS address. A project without a demo gets a source link. Keep the list curated. When retiring a project, remove its HTML file and cover image as well.
+- Edit `projects.mjs` for the project order, summaries, repository paths, details and live URLs. Check each repository for a finished app or tool and add its source path to `reviewedSources` in `verify.mjs` after review. Exclude personal records and coursework. To add a demo, set the project’s `live` property to its public HTTPS address. A project without a demo gets a source link. Keep the list curated. When retiring a project, remove its HTML file and cover image as well.
 - Edit `build.mjs` for the shared page template, introduction, skills, contact details and navigation. The small inline symbols are in `icons.mjs`.
 - Edit `style.css` for themes and responsive layouts. Browser interactions live in `site.js`.
-- Replace `assets/nikhil.webp` with a square transparent portrait to update the hero.
+- Replace `assets/nikhil.webp` with a square transparent portrait to update the hero and About section. The background landscape is `assets/lake.webp`.
 - Run `node build.mjs` from this folder after editing the template, project data, or icons. Node.js 22 is sufficient. There are no npm dependencies. Rebuilding replaces the homepage and project pages.
 - Run `node verify.mjs` to check the pages, navigation links and assets.
 
@@ -32,4 +32,4 @@ The site works as uploaded. To regenerate it from the templates, use the followi
 - The Research section covers my work as a co-author at Sukkur IBA University in 2024–2025. Update its text in `build.mjs`.
 - The project illustrations are custom artwork. Font, Devicon, Lucide and Three.js licenses are included with their assets.
 
-The contact area opens the visitor’s own mail or phone app and provides a copy button. There is no server-side form or visitor database.
+The contact form opens a draft in the visitor’s email app. Direct email and phone links and a copy button are also available. Visitors send the message themselves. The site has no server-side form or visitor database.
