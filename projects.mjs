@@ -122,15 +122,5 @@ export default [
  ['Random prompts','The program selects a hidden word and displays its length along with a clue.'],
  ['Limited guesses','Each round allows three more guesses than the length of the word. Correct letters reveal one position at a time.'],
  ['Instant feedback','The console uses color to distinguish hits from misses, then offers another round.']
- ]},
-{
- id:'dsa',title:'Data Structures Lab',page:'DataStructures',group:'Desktop',type:'Java coursework',
- repo:'DSA-LAB',tools:['Java','Data structures'],
- summary:'Java implementations of linked lists, stacks, queues and graphs from my university labs.',
- intro:'In these lab exercises I implemented common data structures from scratch to see how the choice of representation changes the operations available to a program.',
- features:[
- ['Lists and stacks','Linked nodes and stack operations introduce different ways to insert and remove elements.'],
- ['Queues','Array-based priority queues and linked queues show how the removal order changes with the implementation.'],
- ['Graphs','Graph exercises represent nodes and edges with a matrix and explore connections between vertices.']
  ]}
 ]

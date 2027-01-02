@@ -4,6 +4,16 @@ import assert from 'node:assert/strict'
 import projects from './projects.mjs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
+// Review the actual app or game before adding a source. Exclude coursework,
+// contact lists, the portfolio itself, and empty or duplicate repositories.
+const reviewedSources = new Set([
+ 'ScamShield-AI', 'Vision-Forge-Code', 'fwscript-compiler', 'Medilink',
+ '3days_Weather_pridictor', 'hynik-secure-share', 'Attendance_check_backend',
+ 'Communicator', 'Fake-News-Detection-System', 'Note-Pad',
+ 'Projects/tree/main/Miracale%20mirage/Magic%20Miracales/src',
+ 'Projects/blob/main/Wording%20Project/Wording%20game.cpp'
+])
+for(const project of projects) assert(reviewedSources.has(project.repo), 'Unreviewed project source: '+project.repo)
 const pages=['index.html', ...projects.map(p=>'pages/'+p.page+'.html')]
 const read=file=>readFileSync(file,'utf8')
 assert.equal(new Set(pages).size,pages.length)

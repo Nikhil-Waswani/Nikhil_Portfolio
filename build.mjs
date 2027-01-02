@@ -70,7 +70,7 @@ const expertise=[
  ['mobile','Mobile apps','Flutter, Dart, Firebase, Firestore and push notifications.','MediLink','Medilinkpro'],
  ['layers','Web & automation','JavaScript, Node.js, Flask, Playwright and REST APIs.','Attendance Checker','Attendance'],
  ['brain','AI & machine learning','Python, scikit-learn, pandas, NLP, Gemini and Streamlit.','AQI Forecaster','AQIPredictor'],
- ['terminal','Computer science','Java, C++, SQL, data structures, algorithms and networking.','Data Structures Lab','DataStructures']
+ ['terminal','Computer science','Java, C++, SQL, data structures, algorithms and networking.','Miracle Mirage','MiracleMirage']
 ]
 function interactive(p){
  if(p.id==='scamshield')return `<section class="tryout" id="demo" aria-labelledby="demo-title">
